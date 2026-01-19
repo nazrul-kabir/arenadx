@@ -36,10 +36,19 @@ All components MUST follow semantic versioning (MAJOR.MINOR.PATCH). Breaking cha
 ### VII. Simplicity & YAGNI
 Start simple and add complexity only when justified by requirements. YAGNI (You Aren't Gonna Need It) principles MUST guide development. Avoid over-engineering and premature optimization. Solutions MUST be as simple as possible while meeting requirements.
 
+### VIII. Project-Specific Constraints (ArenaDX MVP)
+- Windows-primary development: Prefer cross-platform libraries; handle long paths (≥260 chars); avoid Unix-specific tools.
+- CLI-only MVP: Node.js 20+ / TypeScript / ESM; no GUI or web server in core.
+- Sandboxing: Use temporary filesystem copies for battle execution (no Docker, no git worktrees).
+- Judging: Weighted scoring — test pass rate 55%, diff size 25%, build success 20%.
+- Safety: Require explicit y/N confirmation before git apply/commit; mask API keys in logs/output.
+- Observability: Use Pino for structured logging; store battle artifacts in .arenadx/battles/.
+- Dependencies: Restrict to proven/boring packages: commander, enquirer, fs-extra, simple-git, execa, pino.
+
 ## Technology Stack Requirements
 
 ### Development Environment
-- Language-agnostic workflow supporting multiple programming languages
+- Primary: Node.js 20+ with TypeScript/ESM; secondary languages only via justified extension
 - CLI-based tooling for all development operations
 - Git-based version control with feature branch workflow
 - Structured specification format using Markdown
